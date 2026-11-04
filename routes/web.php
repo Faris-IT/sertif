@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\SubscriptionController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
@@ -41,3 +42,14 @@ Route::get('/layanan', [ServiceController::class, 'index'])
 
 Route::get('/layanan/{service}', [ServiceController::class, 'show'])
     ->name('services.show');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/layanan/{service}/ajukan', [SubscriptionController::class, 'create'])
+        ->name('subscriptions.create');
+
+    Route::post('/layanan/{service}/ajukan', [SubscriptionController::class, 'store'])
+        ->name('subscriptions.store');
+
+    Route::get('/permintaan-saya', [SubscriptionController::class, 'mine'])
+        ->name('subscriptions.mine');
+});

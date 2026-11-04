@@ -10,7 +10,7 @@ class Product extends Model
         'name',
         'description',
         'price',
-        'speed',
+        'stock',
         'image',
         'is_active',
     ];
@@ -19,8 +19,7 @@ class Product extends Model
     {
         return [
             'price' => 'decimal:2',
-            'speed' => 'integer',
-            'is_active' => 'boolean',
+            'stock' => 'integer',
         ];
     }
 }

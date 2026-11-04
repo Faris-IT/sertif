@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Service;
+use App\Models\Subscription;
+use Illuminate\Http\Request;
+
+class SubscriptionController extends Controller
+{
+    public function create(Service $service)
+    {
+        return view('subscriptions.create', compact('service'));
+    }
+
+    public function store(Request $request, Service $service)
+    {
+        $validated = $request->validate([
+            'customer_name' => ['required', 'string', 'max:255'],
+            'phone' => ['required', 'string', 'max:30'],
+            'installation_address' => ['required', 'string', 'max:1000'],
+            'notes' => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        Subscription::create([
+            'user_id' => auth()->id(),
+            'service_id' => $service->id,
+            'customer_name' => $validated['customer_name'],
+            'phone' => $validated['phone'],
+            'installation_address' => $validated['installation_address'],
+            'notes' => $validated['notes'] ?? null,
+            'status' => 'pending',
+        ]);
+
+        return redirect()
+            ->route('subscriptions.mine')
+            ->with('success', 'Pengajuan layanan berhasil dikirim.');
+    }
+
+    public function mine()
+    {
+        $subscriptions = Subscription::where('user_id', auth()->id())
+            ->with('service')
+            ->latest()
+            ->paginate(10);
+
+        return view('subscriptions.mine', compact('subscriptions'));
+    }
+}
