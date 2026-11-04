@@ -29,11 +29,32 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#profile">Profile</a>
+                    <a
+                        class="nav-link {{ request()->routeIs('profile') ? 'active' : '' }}"
+                        href="{{ route('profile') }}"
+                    >
+                        Profile
+                    </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#produk">Produk</a>
+                    <a
+                        class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}"
+                        href="{{ route('products.index') }}"
+                    >
+                        Produk
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <li class="nav-item">
+                        <a
+                            class="nav-link {{ request()->routeIs('services.*') ? 'active' : '' }}"
+                            href="{{ route('services.index') }}"
+                        >
+                            Layanan
+                        </a>
+                    </li>
                 </li>
 
                 <li class="nav-item">

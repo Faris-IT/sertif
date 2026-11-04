@@ -2,8 +2,13 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ServiceController;
 
-Route::view('/', 'home')->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::view('/profile', 'profile')->name('profile');
 
 Route::get('/register', [AuthController::class, 'showRegister'])
     ->middleware('guest')
@@ -24,3 +29,15 @@ Route::post('/login', [AuthController::class, 'login'])
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+Route::get('/produk', [ProductController::class, 'index'])
+    ->name('products.index');
+
+Route::get('/produk/{product}', [ProductController::class, 'show'])
+    ->name('products.show');
+
+Route::get('/layanan', [ServiceController::class, 'index'])
+    ->name('services.index');
+
+Route::get('/layanan/{service}', [ServiceController::class, 'show'])
+    ->name('services.show');

@@ -157,73 +157,138 @@
     <div class="container">
 
         <div class="text-center mb-5">
-            <h2 class="section-title">Produk dan Layanan</h2>
+            <h2 class="section-title">Produk Kami</h2>
             <p class="section-subtitle mt-3">
-                Temukan produk dan layanan yang dapat mendukung kebutuhan Anda.
+                Temukan produk yang dapat mendukung kebutuhan konektivitas Anda.
             </p>
         </div>
 
         <div class="row g-4">
 
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm">
-                    <img
-                        src="https://placehold.co/600x350/e5f2ff/0759a5?text=Internet"
-                        class="card-img-top"
-                        alt="Layanan internet"
-                    >
+            @forelse ($products as $product)
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
 
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold">Layanan Internet</h5>
-                        <p class="card-text text-secondary">
-                            Layanan konektivitas internet untuk mendukung
-                            aktivitas digital.
-                        </p>
+                        @if ($product->image)
+                            <img
+                                src="{{ asset('storage/' . $product->image) }}"
+                                class="card-img-top"
+                                alt="{{ $product->name }}"
+                                style="height: 220px; object-fit: cover;"
+                            >
+                        @else
+                            <img
+                                src="https://placehold.co/600x350/e5f2ff/0759a5?text=Produk"
+                                class="card-img-top"
+                                alt="Gambar produk belum tersedia"
+                                style="height: 220px; object-fit: cover;"
+                            >
+                        @endif
+
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">
+                                {{ $product->name }}
+                            </h5>
+
+                            <p class="card-text text-secondary">
+                                {{ Str::limit($product->description, 120) }}
+                            </p>
+
+                            @if ($product->price !== null)
+                                <p class="fw-bold text-primary">
+                                    Rp {{ number_format($product->price, 0, ',', '.') }}
+                                </p>
+                            @endif
+
+                            <a
+                                href="{{ route('products.index') }}"
+                                class="btn btn-outline-primary mt-auto"
+                            >
+                                Lihat Semua Produk
+                            </a>
+                        </div>
+
                     </div>
                 </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm">
-                    <img
-                        src="https://placehold.co/600x350/e5f2ff/0759a5?text=Jaringan"
-                        class="card-img-top"
-                        alt="Solusi jaringan"
-                    >
-
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold">Solusi Jaringan</h5>
-                        <p class="card-text text-secondary">
-                            Solusi untuk kebutuhan instalasi dan
-                            pengelolaan jaringan.
-                        </p>
+            @empty
+                <div class="col-12">
+                    <div class="alert alert-light text-center">
+                        Produk belum tersedia.
                     </div>
                 </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm">
-                    <img
-                        src="https://placehold.co/600x350/e5f2ff/0759a5?text=Teknologi"
-                        class="card-img-top"
-                        alt="Layanan teknologi informasi"
-                    >
-
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold">Teknologi Informasi</h5>
-                        <p class="card-text text-secondary">
-                            Dukungan solusi teknologi informasi sesuai
-                            kebutuhan pelanggan.
-                        </p>
-                    </div>
-                </div>
-            </div>
+            @endforelse
 
         </div>
-
     </div>
 </section>
 
+{{-- LAYANAN PREVIEW --}}
+<section id="layanan" class="section-padding" style="background-color: #f4f8fc;">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="section-title">Layanan Kami</h2>
+            <p class="section-subtitle mt-3">
+                Pilihan layanan untuk mendukung kebutuhan jaringan dan teknologi.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            @forelse ($services as $service)
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+
+                        @if ($service->image)
+                            <img
+                                src="{{ asset('storage/' . $service->image) }}"
+                                class="card-img-top"
+                                alt="{{ $service->name }}"
+                                style="height: 220px; object-fit: cover;"
+                            >
+                        @else
+                            <img
+                                src="https://placehold.co/600x350/e5f2ff/0759a5?text=Layanan"
+                                class="card-img-top"
+                                alt="Gambar layanan belum tersedia"
+                                style="height: 220px; object-fit: cover;"
+                            >
+                        @endif
+
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">
+                                {{ $service->name }}
+                            </h5>
+
+                            <p class="card-text text-secondary">
+                                {{ Str::limit($service->description, 120) }}
+                            </p>
+
+                            @if ($service->price !== null)
+                                <p class="fw-bold text-primary">
+                                    Rp {{ number_format($service->price, 0, ',', '.') }}
+                                </p>
+                            @endif
+
+                            <a href="{{ route('login') }}"
+                               class="btn btn-outline-primary mt-auto">
+                                Pilih Layanan
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            @empty
+                <div class="col-12">
+                    <div class="alert alert-light text-center">
+                        Layanan belum tersedia.
+                    </div>
+                </div>
+            @endforelse
+
+        </div>
+    </div>
+</section>
 
 {{-- ARTIKEL PREVIEW --}}
 <section id="artikel" class="section-padding" style="background-color: #f4f8fc;">
