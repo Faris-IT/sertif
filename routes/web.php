@@ -6,6 +6,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\GalleryController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -53,3 +55,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/permintaan-saya', [SubscriptionController::class, 'mine'])
         ->name('subscriptions.mine');
 });
+
+Route::get('/artikel', [ArticleController::class, 'index'])
+    ->name('articles.index');
+
+Route::get('/artikel/{article:slug}', [ArticleController::class, 'show'])
+    ->name('articles.show');
+
+Route::get('/galeri', [GalleryController::class, 'index'])
+    ->name('galleries.index');
