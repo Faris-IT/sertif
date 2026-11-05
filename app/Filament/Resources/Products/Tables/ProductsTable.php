@@ -27,9 +27,9 @@ class ProductsTable
                     ->searchable()
                     ->sortable(),
 
-                TextColumn::make('speed')
-                    ->label('Kecepatan')
-                    ->suffix(' Mbps')
+                TextColumn::make('stock')
+                    ->label('Stok')
+                    ->numeric()
                     ->sortable(),
 
                 TextColumn::make('price')

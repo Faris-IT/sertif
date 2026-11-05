@@ -13,6 +13,28 @@
             </p>
         </div>
 
+        <form action="{{ route('articles.index') }}" method="GET" class="mb-4">
+            <div class="input-group">
+                <input
+                    type="search"
+                    name="search"
+                    class="form-control"
+                    placeholder="Cari artikel..."
+                    value="{{ $search ?? request('search') }}"
+                >
+
+                <button class="btn btn-primary" type="submit">
+                    <i class="fas fa-search me-1"></i> Cari
+                </button>
+
+                @if (request('search'))
+                    <a href="{{ route('articles.index') }}" class="btn btn-outline-secondary">
+                        Reset
+                    </a>
+                @endif
+            </div>
+        </form>
+
         <div class="row g-4">
             @forelse ($articles as $article)
                 <div class="col-md-6 col-lg-4">

@@ -8,6 +8,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\ContactController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -64,3 +65,6 @@ Route::get('/artikel/{article:slug}', [ArticleController::class, 'show'])
 
 Route::get('/galeri', [GalleryController::class, 'index'])
     ->name('galleries.index');
+
+Route::get('/contact', [ContactController::class, 'index'])
+    ->name('contact');

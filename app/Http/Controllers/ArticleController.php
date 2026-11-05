@@ -6,13 +6,24 @@ use App\Models\Article;
 
 class ArticleController extends Controller
 {
-    public function index()
+    public function index(\Illuminate\Http\Request $request)
     {
-        $articles = Article::where('is_published', true)
-            ->latest()
-            ->paginate(9);
+        $search = $request->query('search');
 
-        return view('articles.index', compact('articles'));
+        $articles = \App\Models\Article::query()
+            ->where('is_published', true)
+            ->when($search, function ($query, $search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('excerpt', 'like', "%{$search}%")
+                    ->orWhere('content', 'like', "%{$search}%");
+                });
+            })
+            ->latest()
+            ->paginate(9)
+            ->withQueryString();
+
+        return view('articles.index', compact('articles', 'search'));
     }
 
     public function show(Article $article)

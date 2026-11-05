@@ -76,12 +76,7 @@
 
                 {{-- Contact --}}
                 <li class="nav-item">
-                    <a
-                        class="nav-link"
-                        href="{{ route('home') }}#contact"
-                    >
-                        Contact
-                    </a>
+                    <a class="nav-link" href="{{ route('contact') }}">Contact</a>
                 </li>
 
                 {{-- Menu untuk pengunjung yang belum login --}}

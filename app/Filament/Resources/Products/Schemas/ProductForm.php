@@ -19,19 +19,20 @@ class ProductForm
                     ->required()
                     ->maxLength(255),
 
-                TextInput::make('speed')
-                    ->label('Kecepatan')
-                    ->numeric()
-                    ->suffix('Mbps')
-                    ->required()
-                    ->minValue(1),
-
                 TextInput::make('price')
-                    ->label('Harga per Bulan')
+                    ->label('Harga')
                     ->numeric()
                     ->prefix('Rp')
                     ->required()
                     ->minValue(0),
+
+                TextInput::make('stock')
+                    ->label('Stok')
+                    ->numeric()
+                    ->integer()
+                    ->required()
+                    ->minValue(0)
+                    ->default(0),
 
                 Textarea::make('description')
                     ->label('Deskripsi')
