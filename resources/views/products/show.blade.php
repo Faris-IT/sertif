@@ -72,13 +72,23 @@
 
                 <div class="d-flex flex-wrap gap-3">
 
-                    <a
-                        href="{{ route('login') }}"
-                        class="btn-primary-custom"
-                    >
-                        Ajukan Produk
-                        <i class="fa-solid fa-arrow-right ms-2"></i>
-                    </a>
+                    @auth
+                        <a
+                            href="{{ route('contact') }}"
+                            class="btn-primary-custom"
+                        >
+                            Hubungi Kami
+                            <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+                    @else
+                        <a
+                            href="{{ route('login') }}"
+                            class="btn-primary-custom"
+                        >
+                            Login untuk Memesan
+                            <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+                    @endauth
 
                     <a
                         href="{{ route('products.index') }}"
@@ -87,11 +97,6 @@
                         Kembali ke Produk
                     </a>
 
-                </div>
-
-                <div class="alert alert-info mt-4">
-                    <i class="fa-solid fa-circle-info me-2"></i>
-                    Silakan login untuk mengajukan produk.
                 </div>
 
             </div>

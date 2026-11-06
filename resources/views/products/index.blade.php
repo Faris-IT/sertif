@@ -24,27 +24,31 @@
     </div>
 </section>
 
-<form action="{{ route('products.index') }}" method="GET" class="mb-4">
-    <div class="input-group">
-        <input
-            type="search"
-            name="search"
-            class="form-control"
-            placeholder="Cari produk..."
-            value="{{ $search ?? request('search') }}"
-        >
+<section class="pt-4 pb-2">
+    <div class="container">
+        <form action="{{ route('products.index') }}" method="GET" class="mb-2">
+            <div class="input-group">
+                <input
+                    type="search"
+                    name="search"
+                    class="form-control"
+                    placeholder="Cari produk..."
+                    value="{{ $search ?? request('search') }}"
+                >
 
-        <button class="btn btn-primary" type="submit">
-            <i class="fas fa-search me-1"></i> Cari
-        </button>
+                <button class="btn btn-primary" type="submit">
+                    <i class="fas fa-search me-1"></i> Cari
+                </button>
 
-        @if (request('search'))
-            <a href="{{ route('products.index') }}" class="btn btn-outline-secondary">
-                Reset
-            </a>
-        @endif
+                @if (request('search'))
+                    <a href="{{ route('products.index') }}" class="btn btn-outline-secondary">
+                        Reset
+                    </a>
+                @endif
+            </div>
+        </form>
     </div>
-</form>
+</section>
 
 {{-- PRODUCT LIST --}}
 <section class="section-padding">

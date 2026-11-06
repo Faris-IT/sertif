@@ -7,15 +7,16 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    public function index(\Illuminate\Http\Request $request)
+    public function index(Request $request)
     {
         $search = $request->query('search');
 
-        $products = \App\Models\Product::query()
+        $products = Product::query()
+            ->where('is_active', true)
             ->when($search, function ($query, $search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('description', 'like', "%{$search}%");
+                        ->orWhere('description', 'like', "%{$search}%");
                 });
             })
             ->latest()
@@ -27,6 +28,8 @@ class ProductController extends Controller
 
     public function show(Product $product)
     {
+        abort_unless($product->is_active, 404);
+
         return view('products.show', compact('product'));
     }
 }

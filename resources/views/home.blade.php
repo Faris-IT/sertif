@@ -201,10 +201,10 @@
                             @endif
 
                             <a
-                                href="{{ route('products.index') }}"
+                                href="{{ route('products.show', $product) }}"
                                 class="btn btn-outline-primary mt-auto"
                             >
-                                Lihat Semua Produk
+                                Detail Produk
                             </a>
                         </div>
 
@@ -270,10 +270,17 @@
                                 </p>
                             @endif
 
-                            <a href="{{ route('login') }}"
-                               class="btn btn-outline-primary mt-auto">
-                                Pilih Layanan
-                            </a>
+                            @auth
+                                <a href="{{ route('subscriptions.create', $service) }}"
+                                class="btn btn-outline-primary mt-auto">
+                                    Pilih Layanan
+                                </a>
+                            @else
+                                <a href="{{ route('login') }}"
+                                class="btn btn-outline-primary mt-auto">
+                                    Login untuk Memilih
+                                </a>
+                            @endauth
                         </div>
 
                     </div>

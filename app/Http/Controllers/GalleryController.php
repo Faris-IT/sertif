@@ -10,7 +10,7 @@ class GalleryController extends Controller
     {
         $galleries = Gallery::where('is_published', true)
             ->orderBy('sort_order')
-            ->latest()
+            ->orderByDesc('created_at')
             ->paginate(12);
 
         return view('galleries.index', compact('galleries'));

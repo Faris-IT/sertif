@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Articles\Schemas;
 
 use Filament\Schemas\Schema;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\FileUpload;
@@ -15,6 +16,12 @@ class ArticleForm
     {
         return $schema
             ->components([
+                TextInput::make('title')
+                    ->label('Judul Artikel')
+                    ->required()
+                    ->maxLength(255)
+                    ->columnSpanFull(),
+
                 Textarea::make('excerpt')
                     ->label('Ringkasan Artikel')
                     ->helperText('Ringkasan singkat yang ditampilkan pada daftar artikel.')

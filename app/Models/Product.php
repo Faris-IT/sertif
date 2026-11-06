@@ -20,6 +20,7 @@ class Product extends Model
         return [
             'price' => 'decimal:2',
             'stock' => 'integer',
+            'is_active' => 'boolean',
         ];
     }
 }

@@ -79,13 +79,23 @@
 
                 <div class="d-flex flex-wrap gap-3">
 
-                    <a
-                        href="{{ route('login') }}"
-                        class="btn-primary-custom"
-                    >
-                        Ajukan Layanan
-                        <i class="fa-solid fa-arrow-right ms-2"></i>
-                    </a>
+                    @auth
+                        <a
+                            href="{{ route('subscriptions.create', $service) }}"
+                            class="btn-primary-custom"
+                        >
+                            Ajukan Layanan
+                            <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+                    @else
+                        <a
+                            href="{{ route('login') }}"
+                            class="btn-primary-custom"
+                        >
+                            Login untuk Mengajukan
+                            <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+                    @endauth
 
                     <a
                         href="{{ route('services.index') }}"
@@ -96,10 +106,12 @@
 
                 </div>
 
-                <div class="alert alert-info mt-4">
-                    <i class="fa-solid fa-circle-info me-2"></i>
-                    Silakan login untuk mengajukan layanan.
-                </div>
+                @guest
+                    <div class="alert alert-info mt-4">
+                        <i class="fa-solid fa-circle-info me-2"></i>
+                        Silakan login untuk mengajukan layanan.
+                    </div>
+                @endguest
 
             </div>
 

@@ -10,14 +10,18 @@ class SubscriptionController extends Controller
 {
     public function create(Service $service)
     {
+        abort_unless($service->is_active, 404);
+
         return view('subscriptions.create', compact('service'));
     }
 
     public function store(Request $request, Service $service)
     {
+        abort_unless($service->is_active, 404);
+
         $validated = $request->validate([
             'customer_name' => ['required', 'string', 'max:255'],
-            'phone' => ['required', 'string', 'max:30'],
+            'phone' => ['required', 'string', 'max:20'],
             'installation_address' => ['required', 'string', 'max:1000'],
             'notes' => ['nullable', 'string', 'max:2000'],
         ]);

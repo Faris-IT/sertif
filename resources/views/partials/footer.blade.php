@@ -31,17 +31,16 @@
 
                 <ul class="list-unstyled">
                     <li class="mb-2"><a href="{{ route('home') }}">Home</a></li>
-                    <li class="mb-2"><a href="#profile">Profile</a></li>
-                    <li class="mb-2"><a href="#produk">Produk</a></li>
-                    <li class="mb-2"><a href="#artikel">Artikel</a></li>
-                    <li class="mb-2"><a href="#galeri">Galeri</a></li>
+                    <li class="mb-2"><a href="{{ route('profile') }}">Profile</a></li>
+                    <li class="mb-2"><a href="{{ route('products.index') }}">Produk</a></li>
+                    <li class="mb-2"><a href="{{ route('articles.index') }}">Artikel</a></li>
+                    <li class="mb-2"><a href="{{ route('galleries.index') }}">Galeri</a></li>
                 </ul>
             </div>
 
             <div class="col-lg-3 col-md-6">
                 <h5 class="footer-title">Informasi Kontak</h5>
 
-                {{-- Ganti dengan informasi resmi perusahaan --}}
                 <p class="mb-2">
                     <i class="fa-solid fa-location-dot me-2"></i>
                     Alamat perusahaan

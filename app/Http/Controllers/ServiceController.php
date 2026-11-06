@@ -8,13 +8,17 @@ class ServiceController extends Controller
 {
     public function index()
     {
-        $services = Service::latest()->paginate(9);
+        $services = Service::where('is_active', true)
+            ->latest()
+            ->paginate(9);
 
         return view('services.index', compact('services'));
     }
 
     public function show(Service $service)
     {
+        abort_unless($service->is_active, 404);
+
         return view('services.show', compact('service'));
     }
 }
