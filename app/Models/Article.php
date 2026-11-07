@@ -28,7 +28,6 @@ class Article extends Model
     protected static function booted(): void
     {
         static::saving(function (Article $article) {
-            // Generate slug saat create, atau saat title berubah
             if (filled($article->title) && ($article->isDirty('title') || blank($article->slug))) {
                 $article->slug = static::makeUniqueSlug(
                     $article->title,

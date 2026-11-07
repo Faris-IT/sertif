@@ -1,46 +1,54 @@
 @extends('layouts.app')
 
-@section('title', $article->title)
+@section('title', $article->title . ' | PT Solusi Net Nusantara')
+
+@section('description', Str::limit($article->excerpt ?? strip_tags($article->content), 160))
 
 @section('content')
-<section class="py-5">
+
+<section class="section">
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-lg-9">
-                <a href="{{ route('articles.index') }}" class="text-decoration-none">
-                    <i class="fas fa-arrow-left me-2"></i>Kembali ke Artikel
+            <div class="col-lg-8">
+
+                <a href="{{ route('articles.index') }}" class="btn-outline-custom mb-4" style="padding: 8px 16px; font-size: 0.85rem;">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Kembali
                 </a>
 
-                <article class="mt-4">
-                    <p class="text-muted">
+                <article>
+                    <p style="color: var(--muted); font-size: 0.85rem; margin: 0 0 12px;">
                         {{ $article->created_at->format('d M Y') }}
                     </p>
 
-                    <h1 class="display-6 fw-bold mb-4">
+                    <h1 class="section-heading" style="margin-bottom: 24px;">
                         {{ $article->title }}
                     </h1>
 
                     @if ($article->image)
-                        <img
-                            src="{{ asset('storage/' . $article->image) }}"
-                            alt="{{ $article->title }}"
-                            class="img-fluid rounded-4 mb-4 w-100"
-                            style="max-height: 480px; object-fit: cover;"
-                        >
+                        <div class="hero-image-wrap mb-4">
+                            <img
+                                src="{{ asset('storage/' . $article->image) }}"
+                                alt="{{ $article->title }}"
+                                style="max-height: 500px; object-fit: cover;"
+                            >
+                        </div>
                     @endif
 
                     @if ($article->excerpt)
-                        <p class="lead text-muted">
+                        <p style="font-size: 1.05rem; color: var(--ink-soft); border-left: 3px solid var(--accent); padding-left: 16px; margin-bottom: 28px;">
                             {{ $article->excerpt }}
                         </p>
                     @endif
 
-                    <div class="article-content">
+                    <div style="color: var(--ink-soft); font-size: 1rem; line-height: 1.8;">
                         {!! nl2br(e($article->content)) !!}
                     </div>
                 </article>
+
             </div>
         </div>
     </div>
 </section>
+
 @endsection

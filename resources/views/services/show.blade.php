@@ -2,108 +2,73 @@
 
 @section('title', $service->name . ' | PT Solusi Net Nusantara')
 
-@section('description', Str::limit(
-    $service->description ?? 'Detail layanan PT Solusi Net Nusantara.',
-    160
-))
+@section('description', Str::limit($service->description ?? 'Detail layanan PT Solusi Net Nusantara.', 160))
 
 @section('content')
 
-<section class="section-padding">
+<section class="section">
     <div class="container">
 
-        {{-- BREADCRUMB --}}
         <nav aria-label="breadcrumb" class="mb-4">
             <ol class="breadcrumb">
-
-                <li class="breadcrumb-item">
-                    <a href="{{ route('home') }}">Home</a>
-                </li>
-
-                <li class="breadcrumb-item">
-                    <a href="{{ route('services.index') }}">Layanan</a>
-                </li>
-
-                <li class="breadcrumb-item active" aria-current="page">
-                    {{ $service->name }}
-                </li>
-
+                <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{{ route('services.index') }}">Layanan</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ $service->name }}</li>
             </ol>
         </nav>
 
-
         <div class="row g-5 align-items-start">
 
-            {{-- SERVICE IMAGE --}}
             <div class="col-lg-6">
-
-                @if ($service->image)
-                    <img
-                        src="{{ asset('storage/' . $service->image) }}"
-                        class="img-fluid rounded-4 shadow-sm w-100"
-                        alt="{{ $service->name }}"
-                    >
-                @else
-                    <img
-                        src="https://placehold.co/800x600/e5f2ff/0759a5?text=Layanan"
-                        class="img-fluid rounded-4 shadow-sm w-100"
-                        alt="Gambar layanan belum tersedia"
-                    >
-                @endif
-
+                <div class="hero-image-wrap">
+                    @if ($service->image)
+                        <img
+                            src="{{ asset('storage/' . $service->image) }}"
+                            alt="{{ $service->name }}"
+                        >
+                    @else
+                        <img
+                            src="https://placehold.co/800x600/f1f5f9/1e40af?text=Layanan"
+                            alt="Gambar layanan"
+                        >
+                    @endif
+                </div>
             </div>
 
-
-            {{-- SERVICE INFORMATION --}}
             <div class="col-lg-6">
+                <span class="section-tag">Layanan</span>
 
-                <span class="badge text-bg-primary mb-3">
-                    Layanan
-                </span>
-
-                <h1 class="fw-bold mb-3" style="color: #10243a;">
+                <h1 class="section-heading" style="margin-bottom: 16px;">
                     {{ $service->name }}
                 </h1>
 
                 @if ($service->price !== null)
-                    <h3 class="fw-bold text-primary mb-4">
+                    <p style="font-size: 1.5rem; font-weight: 700; color: var(--accent); margin: 0 0 24px;">
                         Rp {{ number_format($service->price, 0, ',', '.') }}
-                    </h3>
+                        <small style="font-weight: 500; font-size: 0.85rem; color: var(--muted);">/bulan</small>
+                    </p>
                 @endif
 
-                <div class="text-secondary mb-4">
-                    {!! nl2br(e(
-                        $service->description ?? 'Informasi layanan belum tersedia.'
-                    )) !!}
-                </div>
+                <p style="color: var(--muted); margin-bottom: 28px;">
+                    {!! nl2br(e($service->description ?? 'Informasi layanan belum tersedia.')) !!}
+                </p>
 
-                <div class="d-flex flex-wrap gap-3">
-
+                <div class="d-flex flex-wrap gap-2">
                     @auth
-                        <a
-                            href="{{ route('subscriptions.create', $service) }}"
-                            class="btn-primary-custom"
-                        >
+                        <a href="{{ route('subscriptions.create', $service) }}" class="btn-primary-custom">
                             Ajukan Layanan
-                            <i class="fa-solid fa-arrow-right ms-2"></i>
+                            <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     @else
-                        <a
-                            href="{{ route('login') }}"
-                            class="btn-primary-custom"
-                        >
+                        <a href="{{ route('login') }}" class="btn-primary-custom">
                             Login untuk Mengajukan
-                            <i class="fa-solid fa-arrow-right ms-2"></i>
+                            <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     @endauth
 
-                    <a
-                        href="{{ route('services.index') }}"
-                        class="btn btn-outline-secondary px-4 py-3"
-                    >
-                        Kembali ke Layanan
+                    <a href="{{ route('services.index') }}" class="btn-outline-custom">
+                        Kembali
                     </a>
-
                 </div>
 
                 @guest
@@ -112,11 +77,9 @@
                         Silakan login untuk mengajukan layanan.
                     </div>
                 @endguest
-
             </div>
 
         </div>
-
     </div>
 </section>
 

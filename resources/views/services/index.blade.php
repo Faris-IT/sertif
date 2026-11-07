@@ -2,100 +2,75 @@
 
 @section('title', 'Layanan | PT Solusi Net Nusantara')
 
-@section('description', 'Jelajahi layanan PT Solusi Net Nusantara.')
-
 @section('content')
 
-{{-- HEADER --}}
-<section class="py-5" style="background: linear-gradient(135deg, #eef7ff, #ffffff);">
-    <div class="container text-center py-3">
-
-        <span class="badge rounded-pill text-bg-primary px-3 py-2 mb-3">
-            Katalog Layanan
-        </span>
-
-        <h1 class="display-5 fw-bold" style="color: #10243a;">
-            Layanan Kami
-        </h1>
-
-        <p class="text-secondary mx-auto mt-3" style="max-width: 650px;">
-            Temukan layanan jaringan dan teknologi informasi
-            yang sesuai dengan kebutuhan Anda.
-        </p>
-
+<section class="section" style="padding-bottom: 40px;">
+    <div class="container">
+        <div class="section-head mb-0">
+            <span class="section-tag">Katalog</span>
+            <h1 class="section-heading">Layanan kami</h1>
+            <p class="section-desc">
+                Temukan layanan jaringan dan teknologi informasi yang
+                sesuai dengan kebutuhan Anda.
+            </p>
+        </div>
     </div>
 </section>
 
-
-{{-- SERVICE LIST --}}
-<section class="section-padding">
+<section class="section" style="padding-top: 24px;">
     <div class="container">
 
         <div class="row g-4">
-
             @forelse ($services as $service)
                 <div class="col-md-6 col-lg-4">
-
-                    <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-simple">
 
                         @if ($service->image)
                             <img
                                 src="{{ asset('storage/' . $service->image) }}"
                                 class="card-img-top"
                                 alt="{{ $service->name }}"
-                                style="height: 230px; object-fit: cover;"
                             >
                         @else
                             <img
-                                src="https://placehold.co/600x350/e5f2ff/0759a5?text=Layanan"
+                                src="https://placehold.co/600x400/f1f5f9/1e40af?text=Layanan"
                                 class="card-img-top"
-                                alt="Gambar layanan belum tersedia"
-                                style="height: 230px; object-fit: cover;"
+                                alt="Gambar layanan"
                             >
                         @endif
 
-                        <div class="card-body d-flex flex-column">
+                        <div class="card-body">
+                            <h3 class="card-title-sm">{{ $service->name }}</h3>
 
-                            <h5 class="card-title fw-bold">
-                                {{ $service->name }}
-                            </h5>
-
-                            <p class="card-text text-secondary">
-                                {{ Str::limit(
-                                    $service->description ?? 'Informasi layanan belum tersedia.',
-                                    130
-                                ) }}
+                            <p class="card-text-sm">
+                                {{ Str::limit($service->description ?? 'Informasi layanan belum tersedia.', 120) }}
                             </p>
 
                             @if ($service->price !== null)
-                                <p class="fw-bold text-primary">
+                                <p class="card-price">
                                     Rp {{ number_format($service->price, 0, ',', '.') }}
+                                    <small>/bln</small>
                                 </p>
                             @endif
 
                             <a
                                 href="{{ route('services.show', $service) }}"
-                                class="btn btn-primary mt-auto"
+                                class="btn-outline-custom mt-auto align-self-start"
                             >
-                                Detail Layanan
-                                <i class="fa-solid fa-arrow-right ms-2"></i>
+                                Detail layanan
+                                <i class="fa-solid fa-arrow-right"></i>
                             </a>
-
                         </div>
                     </div>
-
                 </div>
             @empty
-                <div class="col-12">
-                    <div class="alert alert-light text-center">
-                        Belum ada layanan yang tersedia.
-                    </div>
+                <div class="col-12 text-center py-5" style="color: var(--muted);">
+                    <i class="fa-solid fa-wifi fa-2x mb-3 d-block" style="opacity: .4;"></i>
+                    Belum ada layanan yang tersedia.
                 </div>
             @endforelse
-
         </div>
 
-        {{-- PAGINATION --}}
         <div class="mt-5 d-flex justify-content-center">
             {{ $services->links() }}
         </div>

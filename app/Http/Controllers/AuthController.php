@@ -25,7 +25,7 @@ class AuthController extends Controller
         $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
-            'password' => $validated['password'], // cast 'hashed' otomatis hash
+            'password' => $validated['password'],
             'role' => 'user',
         ]);
 
