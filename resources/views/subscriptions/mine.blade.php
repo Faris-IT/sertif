@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'PT Solusi Net Nusantara')
+@section('hide_footer', '1')
 
 @section('content')
 

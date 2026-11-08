@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Profil | PT Solusi Net Nusantara')
+@section('title', 'PT Solusi Net Nusantara')
 
 @section('description', 'Profil PT Solusi Net Nusantara, visi, misi, dan komitmen perusahaan.')
 

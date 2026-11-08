@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>PT Solusi Net Nusantara</title>
+    <title>@yield('title', 'PT Solusi Net Nusantara')</title>
 
     <meta name="description"
         content="@yield('description', 'PT Solusi Net Nusantara menyediakan solusi jaringan dan layanan internet.')">
@@ -46,18 +46,13 @@
             font-size: 15.5px;
             line-height: 1.65;
             -webkit-font-smoothing: antialiased;
-
             min-height: 100vh;
-            display: grid;
-            grid-template-rows: auto 1fr auto;
-            grid-template-areas:
-                "navbar"
-                "content"
-                "footer";
+            display: flex;
+            flex-direction: column;
         }
 
         main {
-            grid-area: content;
+            flex: 1 0 auto;
             min-width: 0;
         }
 
@@ -68,7 +63,6 @@
             position: sticky;
             top: 0;
             z-index: 1020;
-            grid-area: navbar;
         }
 
         .brand-wrap {
@@ -340,6 +334,9 @@
             background: #ffffff;
             border: 1px solid var(--line);
             border-radius: var(--radius);
+        }
+
+        .row > [class*="col"] > .feature {
             height: 100%;
         }
 
@@ -446,7 +443,9 @@
             border-top: 1px solid var(--line);
             padding: 56px 0 24px;
             color: var(--ink-soft);
-            grid-area: footer;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
         }
 
         .footer-title {
@@ -559,7 +558,10 @@
         @yield('content')
     </main>
 
-    @include('partials.footer')
+    @hasSection('hide_footer')
+    @else
+        @include('partials.footer')
+    @endif
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
