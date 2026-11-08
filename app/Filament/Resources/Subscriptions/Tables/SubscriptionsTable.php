@@ -15,24 +15,38 @@ class SubscriptionsTable
     {
         return $table
             ->columns([
-                TextColumn::make('customer_name')
-                    ->label('Nama Pelanggan')
+                TextColumn::make('user.email')
+                    ->label('Email pengguna')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->placeholder('-'),
 
                 TextColumn::make('user.name')
-                    ->label('Akun Pengguna')
-                    ->searchable(),
+                    ->label('Nama akun')
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('service.name')
-                    ->label('Layanan'),
+                    ->label('Layanan')
+                    ->placeholder('-'),
+
+                TextColumn::make('customer_name')
+                    ->label('Nama pelanggan')
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('phone')
-                    ->label('Nomor Telepon'),
+                    ->label('Telepon'),
 
                 TextColumn::make('status')
                     ->label('Status')
                     ->badge()
+                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                        'pending' => 'Menunggu',
+                        'approved' => 'Disetujui',
+                        'rejected' => 'Ditolak',
+                        default => ucfirst($state),
+                    })
                     ->color(fn (string $state): string => match ($state) {
                         'pending' => 'warning',
                         'approved' => 'success',
@@ -41,13 +55,11 @@ class SubscriptionsTable
                     }),
 
                 TextColumn::make('created_at')
-                    ->label('Tanggal Pengajuan')
+                    ->label('Tanggal pengajuan')
                     ->dateTime('d M Y, H:i')
                     ->sortable(),
             ])
-            ->filters([
-                //
-            ])
+            ->defaultSort('created_at', 'desc')
             ->recordActions([
                 EditAction::make(),
                 DeleteAction::make(),

@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk | PT Solusi Net Nusantara</title>
+    <title>PT Solusi Net Nusantara</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -50,7 +51,10 @@
             color: var(--ink);
         }
 
-        .brand-logo { height: 40px; width: auto; }
+        .brand-logo {
+            height: 40px;
+            width: auto;
+        }
 
         .brand-name {
             font-weight: 700;
@@ -130,92 +134,78 @@
             text-decoration: none;
         }
 
-        .auth-footer a:hover { text-decoration: underline; }
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
+
 <body>
 
-<div class="auth-card">
+    <div class="auth-card">
 
-    <a href="{{ route('home') }}" class="auth-brand">
-        @if (file_exists(public_path('images/logo.png')))
-            <img src="{{ asset('images/logo.png') }}" alt="Logo" class="brand-logo">
-        @else
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
-                <rect width="40" height="40" rx="9" fill="#1e40af"/>
-                <circle cx="20" cy="12" r="3" fill="#ffffff"/>
-                <circle cx="12" cy="26" r="3" fill="#ffffff"/>
-                <circle cx="28" cy="26" r="3" fill="#ffffff"/>
-                <line x1="20" y1="12" x2="12" y2="26" stroke="#ffffff" stroke-width="1.6"/>
-                <line x1="20" y1="12" x2="28" y2="26" stroke="#ffffff" stroke-width="1.6"/>
-                <line x1="12" y1="26" x2="28" y2="26" stroke="#ffffff" stroke-width="1.6"/>
-            </svg>
+        <a href="{{ route('home') }}" class="auth-brand">
+            @if (file_exists(public_path('images/logo.png')))
+                <img src="{{ asset('images/logo.png') }}" alt="Logo" class="brand-logo">
+            @else
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
+                    <rect width="40" height="40" rx="9" fill="#1e40af" />
+                    <circle cx="20" cy="12" r="3" fill="#ffffff" />
+                    <circle cx="12" cy="26" r="3" fill="#ffffff" />
+                    <circle cx="28" cy="26" r="3" fill="#ffffff" />
+                    <line x1="20" y1="12" x2="12" y2="26" stroke="#ffffff" stroke-width="1.6" />
+                    <line x1="20" y1="12" x2="28" y2="26" stroke="#ffffff" stroke-width="1.6" />
+                    <line x1="12" y1="26" x2="28" y2="26" stroke="#ffffff" stroke-width="1.6" />
+                </svg>
+            @endif
+
+            <span class="brand-name">
+                Solusi Net Nusantara
+                <small>PT Solusi Net Nusantara</small>
+            </span>
+        </a>
+
+        <h1>Masuk</h1>
+        <p class="sub">Masuk ke akun PT Solusi Net Nusantara.</p>
+
+        @if ($errors->any())
+            <div class="alert alert-danger" style="font-size: 0.88rem;">
+                {{ $errors->first() }}
+            </div>
         @endif
 
-        <span class="brand-name">
-            Solusi Net Nusantara
-            <small>PT Solusi Net Nusantara</small>
-        </span>
-    </a>
+        <form method="POST" action="{{ route('login.store') }}">
+            @csrf
 
-    <h1>Masuk</h1>
-    <p class="sub">Masuk ke akun PT Solusi Net Nusantara.</p>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" value="{{ old('email') }}" required autofocus>
+            </div>
 
-    @if ($errors->any())
-        <div class="alert alert-danger" style="font-size: 0.88rem;">
-            {{ $errors->first() }}
-        </div>
-    @endif
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
 
-    <form method="POST" action="{{ route('login.store') }}">
-        @csrf
+            <div class="form-check mb-4">
+                <input type="checkbox" name="remember" value="1" class="form-check-input" id="remember">
+                <label class="form-check-label" for="remember" style="font-size: 0.88rem; color: var(--muted);">
+                    Ingat saya
+                </label>
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Email</label>
-            <input
-                type="email"
-                name="email"
-                class="form-control"
-                value="{{ old('email') }}"
-                required
-                autofocus
-            >
-        </div>
+            <button type="submit" class="btn-submit">
+                Masuk
+            </button>
+        </form>
 
-        <div class="mb-3">
-            <label class="form-label">Password</label>
-            <input
-                type="password"
-                name="password"
-                class="form-control"
-                required
-            >
-        </div>
+        <p class="auth-footer">
+            Belum punya akun?
+            <a href="{{ route('register') }}">Daftar</a>
+        </p>
 
-        <div class="form-check mb-4">
-            <input
-                type="checkbox"
-                name="remember"
-                value="1"
-                class="form-check-input"
-                id="remember"
-            >
-            <label class="form-check-label" for="remember" style="font-size: 0.88rem; color: var(--muted);">
-                Ingat saya
-            </label>
-        </div>
-
-        <button type="submit" class="btn-submit">
-            Masuk
-        </button>
-    </form>
-
-    <p class="auth-footer">
-        Belum punya akun?
-        <a href="{{ route('register') }}">Daftar</a>
-    </p>
-
-</div>
+    </div>
 
 </body>
+
 </html>

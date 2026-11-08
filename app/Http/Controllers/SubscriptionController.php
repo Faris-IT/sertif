@@ -21,9 +21,13 @@ class SubscriptionController extends Controller
 
         $validated = $request->validate([
             'customer_name' => ['required', 'string', 'max:255'],
-            'phone' => ['required', 'string', 'max:20'],
+            'phone' => ['required', 'string', 'regex:/^[0-9]+$/', 'min:8', 'max:20'],
             'installation_address' => ['required', 'string', 'max:1000'],
             'notes' => ['nullable', 'string', 'max:2000'],
+        ], [
+            'phone.regex' => 'Nomor telepon hanya boleh berisi angka.',
+            'phone.min' => 'Nomor telepon minimal 8 digit.',
+            'phone.max' => 'Nomor telepon maksimal 20 digit.',
         ]);
 
         Subscription::create([

@@ -1,4 +1,4 @@
-<footer class="site-footer">
+<!-- <footer class="site-footer">
     <div class="container">
         <div class="row g-4">
 
@@ -32,18 +32,6 @@
                     Solusi jaringan dan konektivitas untuk mendukung
                     kebutuhan internet serta teknologi informasi.
                 </p>
-
-                <div class="d-flex gap-2 mt-3">
-                    <a href="#" aria-label="Facebook" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;">
-                        <i class="fa-brands fa-facebook-f"></i>
-                    </a>
-                    <a href="#" aria-label="Instagram" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                    <a href="#" aria-label="WhatsApp" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </a>
-                </div>
             </div>
 
             <div class="col-lg-2 col-md-6 col-6">
@@ -67,26 +55,13 @@
 
             <div class="col-lg-4 col-md-6">
                 <h6 class="footer-title">Kontak</h6>
-                <ul class="list-unstyled mb-0 d-grid gap-3" style="font-size: 0.9rem;">
-                    <li>
-                        <i class="fa-solid fa-location-dot me-2" style="color: var(--accent);"></i>
-                        Alamat perusahaan
-                    </li>
-                    <li>
-                        <i class="fa-solid fa-phone me-2" style="color: var(--accent);"></i>
-                        Nomor telepon perusahaan
-                    </li>
-                    <li>
-                        <i class="fa-solid fa-envelope me-2" style="color: var(--accent);"></i>
-                        Email perusahaan
-                    </li>
+                <ul class="list-unstyled mb-0 d-grid gap-2" style="font-size: 0.9rem;">
+                    <li>Indonesia</li>
+                    <li>0895-3336-58151</li>
+                    <li>solisinet@gmail.com</li>
                 </ul>
             </div>
 
         </div>
-
-        <div class="footer-bottom">
-            &copy; {{ date('Y') }} PT Solusi Net Nusantara. All rights reserved.
-        </div>
     </div>
-</footer>
+</footer> -->

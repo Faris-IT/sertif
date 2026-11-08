@@ -14,8 +14,8 @@ class SubscriptionForm
         return $schema
             ->components([
                 Select::make('user_id')
-                    ->label('Pengguna')
-                    ->relationship('user', 'name')
+                    ->label('Email')
+                    ->relationship('user', 'email')
                     ->searchable()
                     ->preload()
                     ->required(),
@@ -36,7 +36,12 @@ class SubscriptionForm
                     ->label('Nomor Telepon')
                     ->tel()
                     ->required()
-                    ->maxLength(20),
+                    ->maxLength(20)
+                    ->minLength(8)
+                    ->rule('regex:/^[0-9]+$/')
+                    ->validationMessages([
+                        'regex' => 'Nomor telepon hanya boleh berisi angka.',
+                    ]),
 
                 Textarea::make('installation_address')
                     ->label('Alamat Pemasangan')

@@ -1,35 +1,22 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>PT Solusi Net Nusantara</title>
 
-    <meta
-        name="description"
-        content="@yield('description', 'PT Solusi Net Nusantara menyediakan solusi jaringan dan layanan internet.')"
-    >
+    <meta name="description"
+        content="@yield('description', 'PT Solusi Net Nusantara menyediakan solusi jaringan dan layanan internet.')">
 
-    {{-- Bootstrap --}}
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    {{-- Font Awesome --}}
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    {{-- Google Fonts --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -44,9 +31,13 @@
             --radius: 10px;
         }
 
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -55,9 +46,21 @@
             font-size: 15.5px;
             line-height: 1.65;
             -webkit-font-smoothing: antialiased;
+
+            min-height: 100vh;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            grid-template-areas:
+                "navbar"
+                "content"
+                "footer";
         }
 
-        /* ==== NAVBAR ==== */
+        main {
+            grid-area: content;
+            min-width: 0;
+        }
+
         .site-navbar {
             background: #ffffff;
             border-bottom: 1px solid var(--line);
@@ -65,6 +68,7 @@
             position: sticky;
             top: 0;
             z-index: 1020;
+            grid-area: navbar;
         }
 
         .brand-wrap {
@@ -124,7 +128,6 @@
             box-shadow: none;
         }
 
-        /* ==== BUTTONS ==== */
         .btn-primary-custom {
             background: var(--accent);
             color: #ffffff;
@@ -167,7 +170,6 @@
             background: var(--bg-alt);
         }
 
-        /* ==== SECTIONS ==== */
         .section {
             padding: 80px 0;
         }
@@ -211,7 +213,6 @@
             margin: 0 auto;
         }
 
-        /* ==== HERO ==== */
         .hero {
             padding: 90px 0 80px;
             background: var(--bg);
@@ -232,7 +233,10 @@
             margin-bottom: 24px;
         }
 
-        .hero-badge i { color: var(--accent); font-size: 0.7rem; }
+        .hero-badge i {
+            color: var(--accent);
+            font-size: 0.7rem;
+        }
 
         .hero-title {
             font-size: 2.75rem;
@@ -243,7 +247,9 @@
             color: var(--ink);
         }
 
-        .hero-title span { color: var(--accent); }
+        .hero-title span {
+            color: var(--accent);
+        }
 
         .hero-desc {
             font-size: 1.05rem;
@@ -271,7 +277,6 @@
             height: auto;
         }
 
-        /* ==== CARDS ==== */
         .card-simple {
             background: #ffffff;
             border: 1px solid var(--line);
@@ -330,7 +335,6 @@
             margin-left: 2px;
         }
 
-        /* ==== FEATURE ==== */
         .feature {
             padding: 28px;
             background: #ffffff;
@@ -365,7 +369,6 @@
             margin: 0;
         }
 
-        /* ==== CTA ==== */
         .cta-block {
             background: var(--ink);
             color: #ffffff;
@@ -385,7 +388,6 @@
             margin: 0 0 24px;
         }
 
-        /* ==== BREADCRUMB ==== */
         .breadcrumb {
             margin: 0;
             font-size: 0.88rem;
@@ -396,11 +398,15 @@
             text-decoration: none;
         }
 
-        .breadcrumb-item a:hover { color: var(--ink); }
+        .breadcrumb-item a:hover {
+            color: var(--ink);
+        }
 
-        .breadcrumb-item.active { color: var(--ink); font-weight: 500; }
+        .breadcrumb-item.active {
+            color: var(--ink);
+            font-weight: 500;
+        }
 
-        /* ==== BADGE ==== */
         .badge-soft {
             display: inline-block;
             padding: 4px 10px;
@@ -410,18 +416,37 @@
             letter-spacing: 0.2px;
         }
 
-        .badge-soft.primary { background: #dbeafe; color: #1e40af; }
-        .badge-soft.success { background: #dcfce7; color: #166534; }
-        .badge-soft.warning { background: #fef3c7; color: #92400e; }
-        .badge-soft.danger  { background: #fee2e2; color: #991b1b; }
-        .badge-soft.gray    { background: var(--bg-alt); color: var(--ink-soft); }
+        .badge-soft.primary {
+            background: #dbeafe;
+            color: #1e40af;
+        }
 
-        /* ==== FOOTER ==== */
+        .badge-soft.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-soft.warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-soft.danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-soft.gray {
+            background: var(--bg-alt);
+            color: var(--ink-soft);
+        }
+
         .site-footer {
             background: #ffffff;
             border-top: 1px solid var(--line);
             padding: 56px 0 24px;
             color: var(--ink-soft);
+            grid-area: footer;
         }
 
         .footer-title {
@@ -439,7 +464,9 @@
             font-size: 0.92rem;
         }
 
-        .site-footer a:hover { color: var(--ink); }
+        .site-footer a:hover {
+            color: var(--ink);
+        }
 
         .footer-bottom {
             border-top: 1px solid var(--line);
@@ -450,8 +477,8 @@
             font-size: 0.85rem;
         }
 
-        /* ==== FORM ==== */
-        .form-control, .form-select {
+        .form-control,
+        .form-select {
             border: 1px solid var(--line);
             border-radius: 8px;
             padding: 10px 14px;
@@ -459,7 +486,8 @@
             color: var(--ink);
         }
 
-        .form-control:focus, .form-select:focus {
+        .form-control:focus,
+        .form-select:focus {
             border-color: var(--accent);
             box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.08);
         }
@@ -471,7 +499,6 @@
             margin-bottom: 6px;
         }
 
-        /* ==== ALERT ==== */
         .alert {
             border-radius: var(--radius);
             font-size: 0.9rem;
@@ -484,19 +511,40 @@
             color: #1e40af;
         }
 
-        /* ==== RESPONSIVE ==== */
         @media (max-width: 991px) {
-            .hero { padding: 60px 0 50px; }
-            .hero-title { font-size: 2rem; }
-            .section { padding: 56px 0; }
-            .section-heading { font-size: 1.6rem; }
-            .cta-block { padding: 48px 0; }
-            .cta-block h2 { font-size: 1.5rem; }
+            .hero {
+                padding: 60px 0 50px;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 56px 0;
+            }
+
+            .section-heading {
+                font-size: 1.6rem;
+            }
+
+            .cta-block {
+                padding: 48px 0;
+            }
+
+            .cta-block h2 {
+                font-size: 1.5rem;
+            }
         }
 
         @media (max-width: 575px) {
-            .hero-title { font-size: 1.7rem; }
-            .section-heading { font-size: 1.4rem; }
+            .hero-title {
+                font-size: 1.7rem;
+            }
+
+            .section-heading {
+                font-size: 1.4rem;
+            }
         }
     </style>
 
@@ -517,4 +565,5 @@
 
     @stack('scripts')
 </body>
+
 </html>
