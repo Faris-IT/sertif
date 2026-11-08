@@ -10,7 +10,7 @@ class ArticleController extends Controller
     {
         $search = $request->query('search');
 
-        $articles = \App\Models\Article::query()
+        $articles = Article::query()
             ->where('is_published', true)
             ->when($search, function ($query, $search) {
                 $query->where(function ($q) use ($search) {

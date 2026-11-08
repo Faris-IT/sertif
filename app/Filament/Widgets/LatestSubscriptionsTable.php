@@ -21,8 +21,6 @@ class LatestSubscriptionsTable extends TableWidget
             ->query(
                 Subscription::query()
                     ->with(['user', 'service'])
-                    ->latest()
-                    ->limit(8)
             )
             ->columns([
                 TextColumn::make('user.email')
