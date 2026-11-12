@@ -16,6 +16,27 @@
         </div>
     </section>
 
+    <section class="pb-4">
+        <div class="container">
+            <form action="{{ route('services.index') }}" method="GET">
+                <div class="input-group" style="max-width: 480px; margin: 0 auto;">
+                    <input type="search" name="search" class="form-control" placeholder="Cari layanan..."
+                        value="{{ $search ?? request('search') }}">
+
+                    <button class="btn-primary-custom" type="submit" style="border-radius: 0;">
+                        Cari
+                    </button>
+
+                    @if (request('search'))
+                        <a href="{{ route('services.index') }}" class="btn-outline-custom" style="border-radius: 0;">
+                            Reset
+                        </a>
+                    @endif
+                </div>
+            </form>
+        </div>
+    </section>
+
     <section class="section" style="padding-top: 24px;">
         <div class="container">
 
@@ -31,6 +52,12 @@
 
                             <div class="card-body">
                                 <h3 class="card-title-sm">{{ $service->name }}</h3>
+
+                                @if ($service->speed > 0)
+                                    <p style="margin-bottom: 8px;">
+                                        {{ $service->speed }} Mbps
+                                    </p>
+                                @endif
 
                                 <p class="card-text-sm">
                                     {{ Str::limit($service->description ?? 'Informasi layanan belum tersedia.', 120) }}
@@ -52,7 +79,12 @@
                     </div>
                 @empty
                     <div class="col-12 text-center py-5" style="color: var(--muted);">
-                        Belum ada layanan yang tersedia.
+                        @if (request('search'))
+                            Tidak ada layanan yang cocok dengan pencarian
+                            "<strong>{{ request('search') }}</strong>"
+                        @else
+                            Belum ada layanan yang tersedia
+                        @endif
                     </div>
                 @endforelse
             </div>

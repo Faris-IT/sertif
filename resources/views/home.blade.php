@@ -154,6 +154,12 @@
                             <div class="card-body">
                                 <h3 class="card-title-sm">{{ $service->name }}</h3>
 
+                                @if ($service->speed > 0)
+                                    <p style="margin-bottom: 8px;">
+                                        {{ $service->speed }} Mbps
+                                    </p>
+                                @endif
+
                                 <p class="card-text-sm">
                                     {{ Str::limit($service->description ?? 'Informasi layanan belum tersedia.', 100) }}
                                 </p>

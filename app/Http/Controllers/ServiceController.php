@@ -3,16 +3,27 @@
 namespace App\Http\Controllers;
 
 use App\Models\Service;
+use Illuminate\Http\Request;
 
 class ServiceController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $services = Service::where('is_active', true)
-            ->latest()
-            ->paginate(9);
+        $search = $request->query('search');
 
-        return view('services.index', compact('services'));
+        $services = Service::query()
+            ->where('is_active', true)
+            ->when($search, function ($query, $search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('description', 'like', "%{$search}%");
+                });
+            })
+            ->latest()
+            ->paginate(9)
+            ->withQueryString();
+
+        return view('services.index', compact('services', 'search'));
     }
 
     public function show(Service $service)
