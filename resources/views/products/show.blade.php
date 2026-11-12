@@ -31,6 +31,15 @@
                             </p>
                         @endif
 
+                        <p style="margin: 0 0 24px;">
+                            <b>Stok:</b>
+                            @if ($product->stock > 0)
+                                <span>{{ $product->stock }} tersedia</span>
+                            @else
+                                <span>Habis</span>
+                            @endif
+                        </p>
+
                         <p style="margin-bottom: 28px;">
                             {!! nl2br(e($product->description ?? 'Informasi produk belum tersedia.')) !!}
                         </p>

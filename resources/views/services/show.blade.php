@@ -26,6 +26,15 @@
                             {{ $service->name }}
                         </h1>
 
+                        @if ($service->speed > 0)
+                            <p style="margin: 0 0 12px; color: var(--muted);">
+                                <strong>Kecepatan:</strong>
+                                <span style="font-weight: 600; color: var(--text);">
+                                    {{ $service->speed }} Mbps
+                                </span>
+                            </p>
+                        @endif
+
                         @if ($service->price !== null)
                             <p style="font-size: 1.5rem; font-weight: 700; margin: 0 0 24px;">
                                 Rp {{ number_format($service->price, 0, ',', '.') }}

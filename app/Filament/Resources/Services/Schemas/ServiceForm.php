@@ -24,7 +24,7 @@ class ServiceForm
                     ->numeric()
                     ->suffix('Mbps')
                     ->required()
-                    ->minValue(1),
+                    ->minValue(0),
 
                 TextInput::make('price')
                     ->label('Harga per Bulan')
