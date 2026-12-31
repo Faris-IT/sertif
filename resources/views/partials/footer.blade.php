@@ -57,7 +57,7 @@
                 <h6 class="footer-title">Kontak</h6>
                 <ul class="list-unstyled mb-0 d-grid gap-2" style="font-size: 0.9rem;">
                     <li>Indonesia</li>
-                    <li>0895-3336-58151</li>
+                    <li>0812-3456-7890</li>
                     <li>solisinet@gmail.com</li>
                 </ul>
             </div>

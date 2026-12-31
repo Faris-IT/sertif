@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "faris-it/solusinet-web",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Website company profile penyedia layanan jaringan dan internet.",
+    "keywords": ["laravel", "filament", "company-profile"],
     "license": "MIT",
     "require": {
         "php": "^8.2",

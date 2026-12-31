@@ -28,7 +28,7 @@
 
                         <div class="mb-4">
                             <h6 class="fw-bold mb-1" style="font-size: 0.92rem;">Telepon</h6>
-                            <p style="margin: 0; font-size: 0.9rem;">0895-3336-58151</p>
+                            <p style="margin: 0; font-size: 0.9rem;">0812-3456-7890</p>
                         </div>
 
                         <div class="mb-4">

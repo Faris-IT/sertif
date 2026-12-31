@@ -1,0 +1,7 @@
+Taruh screenshot di folder ini dengan nama persis (huruf kecil, .png):
+
+beranda.png  -> Beranda
+layanan.png  -> Daftar Layanan
+produk.png  -> Katalog Produk
+pengajuan.png  -> Pengajuan Saya
+admin-dashboard.png  -> Dashboard Admin
