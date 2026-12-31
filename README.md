@@ -23,11 +23,11 @@ Website company profile untuk penyedia layanan jaringan dan internet (studi kasu
 ### Beranda
 ![Beranda](docs/screenshots/beranda.png)
 
-### Daftar Layanan
-![Daftar Layanan](docs/screenshots/layanan.png)
+### Detail Layanan
+![Detail Layanan](docs/screenshots/layanan.png)
 
-### Katalog Produk
-![Katalog Produk](docs/screenshots/produk.png)
+### Detail Produk
+![Detail Produk](docs/screenshots/produk.png)
 
 ### Pengajuan Saya
 ![Pengajuan Saya](docs/screenshots/pengajuan.png)
